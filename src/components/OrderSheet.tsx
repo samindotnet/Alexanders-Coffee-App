@@ -4,7 +4,7 @@ import { useOrder } from '@/hooks/useOrder';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetFooter, SheetClose } from './ui/sheet';
 import { Badge } from './ui/badge';
-import { ShoppingCart, Minus, Plus, Trash2 } from 'lucide-react';
+import { ShoppingCart, Minus, Plus, Trash2, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import { ScrollArea } from './ui/scroll-area';
 import { Separator } from './ui/separator';
@@ -14,9 +14,10 @@ import { useToast } from '@/hooks/use-toast';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useState } from 'react';
+import { Skeleton } from './ui/skeleton';
 
 export function OrderSheet() {
-  const { cart, removeFromCart, updateQuantity, total, itemCount, clearCart } = useOrder();
+  const { cart, removeFromCart, updateQuantity, total, itemCount, clearCart, loading: cartLoading } = useOrder();
   const { user } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
@@ -76,7 +77,7 @@ export function OrderSheet() {
           <ShoppingCart className="h-5 w-5" />
           {itemCount > 0 && (
             <Badge className="absolute -right-2 -top-2 h-6 w-6 rounded-full flex items-center justify-center bg-accent text-accent-foreground p-0">
-              {itemCount}
+              {cartLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : itemCount}
             </Badge>
           )}
         </Button>
@@ -85,7 +86,21 @@ export function OrderSheet() {
         <SheetHeader>
           <SheetTitle className="font-headline text-2xl">Your Order</SheetTitle>
         </SheetHeader>
-        {cart.length > 0 ? (
+        {cartLoading ? (
+            <div className="flex-grow flex flex-col gap-4 py-4">
+                {[...Array(3)].map((_, i) => (
+                    <div key={i} className="flex items-center gap-4">
+                        <Skeleton className="h-16 w-16 rounded-md" />
+                        <div className="flex-grow space-y-2">
+                            <Skeleton className="h-4 w-3/4" />
+                            <Skeleton className="h-4 w-1/4" />
+                        </div>
+                        <Skeleton className="h-8 w-24" />
+                        <Skeleton className="h-8 w-8" />
+                    </div>
+                ))}
+            </div>
+        ) : cart.length > 0 ? (
           <>
             <ScrollArea className="flex-grow pr-6 -mr-6">
               <div className="flex flex-col gap-4 py-4">

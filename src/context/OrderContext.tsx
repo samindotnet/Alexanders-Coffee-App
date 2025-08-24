@@ -1,8 +1,11 @@
 'use client';
 
-import React, { createContext, useState, ReactNode, useMemo } from 'react';
+import React, { createContext, useState, ReactNode, useMemo, useEffect, useCallback } from 'react';
 import type { CartItem, MenuItem } from '@/types';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/useAuth';
+import { db } from '@/lib/firebase';
+import { doc, onSnapshot, setDoc, getDoc } from 'firebase/firestore';
 
 interface OrderContextType {
   cart: CartItem[];
@@ -12,26 +15,84 @@ interface OrderContextType {
   clearCart: () => void;
   total: number;
   itemCount: number;
+  loading: boolean;
 }
 
 export const OrderContext = createContext<OrderContextType | undefined>(undefined);
 
 export const OrderProvider = ({ children }: { children: ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [loading, setLoading] = useState(true);
   const { toast } = useToast();
+  const { user, loading: authLoading } = useAuth();
+
+  const getCartRef = useCallback(() => {
+    if (!user) return null;
+    return doc(db, 'carts', user.uid);
+  }, [user]);
+
+  useEffect(() => {
+    if (authLoading) {
+        setLoading(true);
+        return;
+    };
+
+    if (user) {
+      setLoading(true);
+      const cartRef = getCartRef();
+      if (!cartRef) return;
+
+      const unsubscribe = onSnapshot(cartRef, (doc) => {
+        if (doc.exists()) {
+          setCart(doc.data().items || []);
+        } else {
+          // If the user has no cart, but there's a local cart, merge them.
+          getDoc(doc.ref).then(docSnap => {
+            if (!docSnap.exists() && cart.length > 0) {
+              setDoc(doc.ref, { items: cart });
+            }
+          })
+          setCart([]);
+        }
+        setLoading(false);
+      });
+
+      return () => unsubscribe();
+    } else {
+      // User is not logged in, cart remains local.
+      // We don't clear it, so guest cart can be merged on login.
+      setLoading(false);
+    }
+  }, [user, authLoading, getCartRef]);
+
+
+  const updateFirestoreCart = async (newCart: CartItem[]) => {
+    if (user) {
+      const cartRef = getCartRef();
+      if(cartRef) {
+        await setDoc(cartRef, { items: newCart }, { merge: true });
+      }
+    }
+  };
 
   const addToCart = (item: MenuItem) => {
-    setCart((prevCart) => {
-      const existingItem = prevCart.find((cartItem) => cartItem.id === item.id);
-      if (existingItem) {
-        return prevCart.map((cartItem) =>
-          cartItem.id === item.id
-            ? { ...cartItem, quantity: cartItem.quantity + 1 }
-            : cartItem
-        );
-      }
-      return [...prevCart, { ...item, quantity: 1 }];
-    });
+    const newCart = ((prevCart) => {
+        const existingItem = prevCart.find((cartItem) => cartItem.id === item.id);
+        if (existingItem) {
+          return prevCart.map((cartItem) =>
+            cartItem.id === item.id
+              ? { ...cartItem, quantity: cartItem.quantity + 1 }
+              : cartItem
+          );
+        }
+        return [...prevCart, { ...item, quantity: 1 }];
+    })(cart);
+    
+    setCart(newCart);
+    if (user) {
+        updateFirestoreCart(newCart);
+    }
+
     toast({
       title: "Added to order",
       description: `${item.name} is now in your order.`,
@@ -39,7 +100,11 @@ export const OrderProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const removeFromCart = (itemId: string) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== itemId));
+    const newCart = cart.filter((item) => item.id !== itemId);
+    setCart(newCart);
+    if(user) {
+        updateFirestoreCart(newCart);
+    }
   };
 
   const updateQuantity = (itemId: string, quantity: number) => {
@@ -47,15 +112,20 @@ export const OrderProvider = ({ children }: { children: ReactNode }) => {
       removeFromCart(itemId);
       return;
     }
-    setCart((prevCart) =>
-      prevCart.map((item) =>
+    const newCart = cart.map((item) =>
         item.id === itemId ? { ...item, quantity } : item
-      )
     );
+    setCart(newCart);
+    if(user) {
+        updateFirestoreCart(newCart);
+    }
   };
 
   const clearCart = () => {
     setCart([]);
+    if(user) {
+        updateFirestoreCart([]);
+    }
   }
 
   const total = useMemo(() => {
@@ -75,6 +145,7 @@ export const OrderProvider = ({ children }: { children: ReactNode }) => {
     clearCart,
     total,
     itemCount,
+    loading,
   };
 
   return <OrderContext.Provider value={value}>{children}</OrderContext.Provider>;

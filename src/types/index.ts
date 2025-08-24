@@ -28,3 +28,7 @@ export interface Order {
   status: 'pending' | 'completed' | 'cancelled';
   createdAt: Date;
 }
+
+export interface Cart {
+    items: CartItem[];
+}

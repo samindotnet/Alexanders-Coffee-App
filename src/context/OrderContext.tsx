@@ -46,21 +46,21 @@ export const OrderProvider = ({ children }: { children: ReactNode }) => {
         if (doc.exists()) {
           setCart(doc.data().items || []);
         } else {
-          // If the user has no cart, but there's a local cart, merge them.
-          getDoc(doc.ref).then(docSnap => {
-            if (!docSnap.exists() && cart.length > 0) {
-              setDoc(doc.ref, { items: cart });
-            }
-          })
-          setCart([]);
+          // If the user has no cart, create one, potentially with local items.
+          setDoc(cartRef, { items: cart }).then(() => {
+            setCart(cart); // Keep local cart or start fresh
+          });
         }
+        setLoading(false);
+      }, (error) => {
+        console.error("Firestore snapshot error:", error);
         setLoading(false);
       });
 
       return () => unsubscribe();
     } else {
       // User is not logged in, cart remains local.
-      // We don't clear it, so guest cart can be merged on login.
+      setCart([]); // Clear cart on logout
       setLoading(false);
     }
   }, [user, authLoading, getCartRef]);

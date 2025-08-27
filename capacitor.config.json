@@ -1,1 +1,6 @@
-{}
+{
+  "appId": "com.alexanders.coffee",
+  "appName": "Alexander-the-Greats-Coffee",
+  "webDir": "out",
+  "bundledWebRuntime": false
+}

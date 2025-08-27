@@ -3,5 +3,19 @@
   "integrations": {
     "capacitor": {}
   },
-  "type": "next"
+  "type": "custom",
+  "build": {
+    "builder": "@ionic/angular-server",
+    "options": {
+      "command": "npm run build",
+      "outputPath": "out"
+    }
+  },
+  "serve": {
+    "builder": "@ionic/angular-server",
+    "options": {
+      "command": "npm run dev",
+      "flavor": "standalone"
+    }
+  }
 }

@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  experimental: {
+    allowedDevOrigins: [
+        "https://6000-firebase-studio-1755995919731.cluster-wfwbjypkvnfkaqiqzlu3ikwjhe.cloudworkstations.dev"
+    ]
+  },
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -57,6 +62,48 @@ const nextConfig: NextConfig = {
       {
         protocol:'https',
         hostname:'i1.wp.com',
+        port:'',
+        pathname:'/**'
+      },
+       {
+        protocol:'https',
+        hostname:'sdmntprwestus.oaiusercontent.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'img.buzzfeed.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'cdn.apartmenttherapy.info',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'sallysbakingaddiction.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'www.tastesoflizzyt.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'livingthegourmet.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'www.brighteyedbaker.com',
         port:'',
         pathname:'/**'
       }

@@ -3,5 +3,12 @@
   "integrations": {
     "capacitor": {}
   },
-  "type": "react"
+  "type": "custom",
+  "build": {
+    "builder": "npm",
+    "commands": {
+      "build": "ionic:build",
+      "serve": "ionic:serve"
+    }
+  }
 }

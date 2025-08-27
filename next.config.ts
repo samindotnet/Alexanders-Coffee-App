@@ -47,6 +47,18 @@ const nextConfig: NextConfig = {
         hostname:'www.brakebush.com',
         port:'',
         pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'www.oliviascuisine.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'i1.wp.com',
+        port:'',
+        pathname:'/**'
       }
     ],
   },

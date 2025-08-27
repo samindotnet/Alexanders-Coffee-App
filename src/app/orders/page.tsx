@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { db } from '@/lib/firebase';
-import { collection, query, where, getDocs, orderBy, Timestamp } from 'firebase/firestore';
+import { collection, query, where, getDocs, Timestamp } from 'firebase/firestore';
 import type { Order, CartItem } from '@/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -29,10 +29,10 @@ export default function OrdersPage() {
     const fetchOrders = async () => {
       if (user) {
         setLoading(true);
+        // Query without ordering to avoid needing a composite index immediately.
         const q = query(
           collection(db, 'orders'),
-          where('userId', '==', user.uid),
-          orderBy('createdAt', 'desc')
+          where('userId', '==', user.uid)
         );
         const querySnapshot = await getDocs(q);
         const fetchedOrders = querySnapshot.docs.map((doc) => {
@@ -43,6 +43,10 @@ export default function OrdersPage() {
             createdAt: (data.createdAt as Timestamp).toDate(),
           } as Order;
         });
+
+        // Sort on the client side
+        fetchedOrders.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+        
         setOrders(fetchedOrders);
         setLoading(false);
       }

@@ -21,11 +21,11 @@ export const menu: MenuData = {
       { id: 'sav3', name:'Classic Chicken Caesar Salad', description:'Romaine lettuce, grilled chicken breast, parmesan, croutons, creamy caesar dressing', price: 10.50, image:'https://www.wyseguide.com/wp-content/uploads/2024/03/Chicken-Caesar-Salad-031-600x400.jpg',dataAiHint:'chicken caesar'},
       { id: 'sav4', name:'Mediterranean Salmon Salad', description:'Grilled or smoked salmon, mixed greens, cucumber, cherry tomatoes, red onion, feta, olive oil–lemon dressing.', price:12.50, image:'https://www.eatingbirdfood.com/wp-content/uploads/2022/02/mediterranean-salmon-salad-hero.jpg',dataAiHint:'salmon mediterranean'},
       { id: 'sav5', name:'Egg and Cheese with Chicken Sausage Sandwich', description:'Fluffy scrambled egg, melted cheddar, and savory chicken sausage patty on your choice of bagel, croissant, or brioche bun.', price: 7.50, image:'https://www.brakebush.com/wp-content/uploads/Chicken-Sausage-Bagel-Sandwich-500x500.jpg', dataAiHint:'egg sausage chicken'},
-      { id: 'sav6', name:'Egg and Cheese with Beef Bacon Sandwich', description:'Fluffy scrambled egg, melted cheddar, and savory beef bacon strips on your choice of bagel, croissant, or brioche bun.', price: 7.50, image:'https://placehold.co/600x400.png', dataAiHint:'egg bacon beef'},
-      { id: 'sav7', name:'Spinach and Feta Quiche', description:'savory custard with spinach, feta, and onions', price:7.50, image:'https://placehold.co/600x400.png', dataAiHint:'quiche spinach feta'},
-      {id: 'sav8',  name:'Chicken Mushroom Quiche', description:'savory custard with chicken, mushrooms, and onions', price:7.50, image:'https://placehold.co/600x400.png', dataAiHint:'quiche chicken mushroom'},
-      {id: 'sav9',  name:'Smoked Salmon and Dill Quiche', description:'Smoked salmon, cream cheese swirls, and fresh dill — light but flavorful.', price: 9.5, image:'https://placehold.co/600x400.png', dataAiHint:'quiche salmon dill'},
-      {id: 'sav10', name:'Duck and Caramelized Onion Quiche', description:'Duck breast slices with caramelized onions, thyme, and Gruyère cheese in a flaky crust.', price: 10.50, image:'https://placehold.co/600x400.png', dataAiHint:'quiche duck onion'}
+      { id: 'sav6', name:'Egg and Cheese with Beef Bacon Sandwich', description:'Fluffy scrambled egg, melted cheddar, and savory beef bacon strips on your choice of bagel, croissant, or brioche bun.', price: 7.50, image:'https://www.oliviascuisine.com/wp-content/uploads/2016/07/ny-bec.jpg', dataAiHint:'egg bacon beef'},
+      { id: 'sav7', name:'Spinach and Feta Quiche', description:'savory custard with spinach, feta, and onions', price:7.50, image:'https://i1.wp.com/cdn.momsdish.com/wp-content/uploads/2022/08/Spinach-Quiche-Recipe-05-600x400.jpg?ssl=1&resize=1365%2C1365', dataAiHint:'quiche spinach feta'},
+      {id: 'sav8',  name:'Chicken Mushroom Quiche', description:'savory custard with chicken, mushrooms, and onions', price:7.50, image:'https://www.tastyden.com/wp-content/uploads/2020/05/chicken-mushroom-quiche-baked-pakistani-e1589326580583.jpeg', dataAiHint:'quiche chicken mushroom'},
+      {id: 'sav9',  name:'Smoked Salmon and Dill Quiche', description:'Smoked salmon, cream cheese swirls, and fresh dill — light but flavorful.', price: 9.5, image:'https://img.taste.com.au/indZWe6P/taste/2016/11/salmon-and-dill-quiche-67347-1.jpeg', dataAiHint:'quiche salmon dill'},
+      {id: 'sav10', name:'Duck and Caramelized Onion Quiche', description:'Duck breast slices with caramelized onions, thyme, and Gruyère cheese in a flaky crust.', price: 10.50, image:'https://sdmntprwestus.oaiusercontent.com/files/00000000-8450-6230-9475-3d5d9918a28d/raw?se=2025-08-27T14%3A52%3A09Z&sp=r&sv=2024-08-04&sr=b&scid=a8a23cf9-743c-59f7-905e-e5cd6f49d3af&skoid=f28c0102-4d9d-4950-baf0-4a8e5f6cf9d4&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-08-26T21%3A19%3A09Z&ske=2025-08-27T21%3A19%3A09Z&sks=b&skv=2024-08-04&sig=eDy6zofMT0pxzHngd7w5ETH9IFo1E0c91qvtOePuN%2Bw%3D', dataAiHint:'quiche duck onion'}
 
     ],
   },
@@ -34,11 +34,10 @@ export const menu: MenuData = {
     description: 'Sweet endings inspired by centuries of tradition.',
     icon: Cookie,
     items: [
-      { id: 'des1', name: 'Baklava', description: 'Layers of filo pastry with chopped nuts, sweetened with honey syrup.', price: 6.00, image: 'https://placehold.co/600x400.png', dataAiHint: 'baklava' },
-      { id: 'des2', name: 'Knafeh', description: 'Spun pastry soaked in syrup, layered with cheese, and topped with pistachios.', price: 7.50, image: 'https://placehold.co/600x400.png', dataAiHint: 'knafeh' },
-      { id: 'des3', name: 'Umm Ali', description: 'A rich bread pudding with milk, cream, nuts, and raisins.', price: 7.00, image: 'https://placehold.co/600x400.png', dataAiHint: 'bread pudding' },
-      { id: 'des4', name:'Chococate Lava Cake', description:'A chocolate lava cake is a decadent dessert with a rich chocolate cake exterior and a warm, gooey, molten chocolate center that flows out when it is cut into.', price: 6.00, image: 'https://placehold.co/600x400.png', dataAiHint:'chococate lava cake'},
-      { id: 'des5', name:'Baked Alaska', description:'A baked Alaska is a dessert made with ice cream and cake, covered in a meringue that is browned briefly in a hot oven or with a torch before serving. ', price: 6.00, image: 'https://placehold.co/600x400.png', dataAiHint:'baked alaska'}
+      {id:'des1',name:'Fudgy Brownies', description:'Our brownies are baked fresh in-house, rich and gooey with layers of real melted chocolate and chunks for the perfect fudgy bite', price: 5.50, image: 'https://img.buzzfeed.com/video-api-prod/assets/fafe8090b4f3434f80c33b6e4ce40e24/BFV21539_BestFudgyBrownies-ThumbB1080.jpg', dataAiHint:'brownies'},
+      {id:'des2',name:'Lemon Bars', description:'Our lemon bars are baked on a buttery shortbread crust and topped with a zesty, tangy-sweet lemon filling, finished with a dusting of powdered sugar.', price:5.50,image:'https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_1:1/k%2FPhoto%2FRecipes%2F2024-02-lemon-bars%2Flemon-bars-500',dataAiHint:'Lemon'},
+      {id:'des3',name:'Blueberry Muffins', description:'Our blueberry muffins are baked fresh daily, bursting with juicy blueberries and topped with a light golden crust for the perfect sweet start to your day.', price:5.50, image:'https://sallysbakingaddiction.com/wp-content/uploads/2019/05/blueberry-muffin.jpg', dataAiHint:'Blueberry'},
+      {id:'des4',name:'Banana Bread with Caramel', description:'Our caramel banana bread is moist and comforting, swirled with rich caramel for a sweet, buttery finish in every slice.',price:5.50,image:'https://www.tastesoflizzyt.com/wp-content/uploads/2023/01/salted-caramel-banana-bread_-28.jpg',dataAiHint:'Banana'}
     ],
   },
   hot_beverages: {
@@ -46,8 +45,8 @@ export const menu: MenuData = {
     description: 'Warm and comforting drinks to soothe the soul.',
     icon: Coffee,
     items: [
-      { id: 'hot1', name: 'Turkish Coffee', description: 'Strong, unfiltered coffee brewed in a traditional cezve.', price: 4.50, image: 'https://placehold.co/600x400.png', dataAiHint: 'turkish coffee' },
-      { id: 'hot2', name: 'Spiced Chai Latte', description: 'Black tea infused with aromatic spices and steamed milk.', price: 5.50, image: 'https://placehold.co/600x400.png', dataAiHint: 'chai latte' },
+      { id: 'hot1', name: 'Turkish Coffee', description: 'Strong, unfiltered coffee brewed in a traditional cezve.', price: 4.50, image: 'https://livingthegourmet.com/wp-content/uploads/2022/08/Traditional-Turkish-Coffee-11.jpg', dataAiHint: 'turkish coffee' },
+      { id: 'hot2', name: 'Spiced Chai Latte', description: 'Black tea infused with aromatic spices and steamed milk.', price: 5.50, image: 'https://www.brighteyedbaker.com/wp-content/uploads/2020/12/Chai-Latte-2.jpg', dataAiHint: 'chai latte' },
       { id: 'hot3', name: 'Mint Tea', description: 'Fresh mint leaves steeped in hot water, a refreshing classic.', price: 3.50, image: 'https://placehold.co/600x400.png', dataAiHint: 'mint tea' },
     ],
   },

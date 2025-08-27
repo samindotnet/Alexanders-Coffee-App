@@ -1,0 +1,7 @@
+{
+  "name": "Alexander-the-Greats-Coffee",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react"
+}

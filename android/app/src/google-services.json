@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "930974260788",
+    "project_id": "alexander-the-greats-coffee",
+    "storage_bucket": "alexander-the-greats-coffee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:930974260788:android:88cd1efdf9240e13cfb461",
+        "android_client_info": {
+          "package_name": "com.alexanders.coffee"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAHoplJucTFqtkh_C8jtjzzLzut_3zun2A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

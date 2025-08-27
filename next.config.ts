@@ -29,6 +29,24 @@ const nextConfig: NextConfig = {
         hostname:'littlefamilyadventure.com',
         port:'',
         pathname:'/**',
+      },
+      {
+        protocol:'https',
+        hostname:'www.wyseguide.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'www.eatingbirdfood.com',
+        port:'',
+        pathname:'/**'
+      },
+      {
+        protocol:'https',
+        hostname:'www.brakebush.com',
+        port:'',
+        pathname:'/**'
       }
     ],
   },
